@@ -180,10 +180,11 @@
             </p>
 
             <form
-                class="contact-form"
-                action="https://formspree.io/f/meaopdla"
-                method="POST"
-            >
+    id="contact-form"
+    class="contact-form"
+    action="https://formspree.io/f/meaopdla"
+    method="POST"
+>
 
                 <input
                     type="text"
@@ -251,8 +252,18 @@
                 ></textarea>
 
                 <button type="submit" class="btn btn-primary">
-                    Send Enquiry
-                </button>
+    Send Enquiry
+</button>
+
+<p
+    id="form-status"
+    role="status"
+    aria-live="polite"
+    style="margin-top: 15px;"
+    hidden
+></p>
+
+</form>
 
             </form>
 
@@ -342,5 +353,51 @@
 
 
 <script src="js/navigation.js" defer></script>
+
+<script>
+    const form = document.getElementById("contact-form");
+    const status = document.getElementById("form-status");
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        if (submitButton.disabled) return;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        status.hidden = true;
+
+        try {
+            const response = await fetch(form.action, {
+                method: form.method,
+                body: new FormData(form),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                status.textContent =
+                    "Thanks for getting in touch. We've received your enquiry and will be in touch soon.";
+
+                status.style.color = "#6E4932";
+                form.reset();
+            } else {
+                throw new Error("Submission failed");
+            }
+        } catch (error) {
+            status.textContent =
+                "Your enquiry couldn't be sent. Please try again or email us directly at georgia@gjpdigital.com.au.";
+
+            status.style.color = "#A33A32";
+        } finally {
+            status.hidden = false;
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Enquiry";
+        }
+    });
+</script>
+
 </body>
 </html>
