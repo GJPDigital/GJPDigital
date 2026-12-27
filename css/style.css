@@ -363,6 +363,7 @@ nav {
 
 /* Testimonials */
 .testimonials { background: var(--cream); }
+.testimonials-compact { padding-top: 32px; }
 .testimonials .section-heading { margin-bottom: 16px; }
 .testimonials-intro { max-width: 600px; }
 .testimonial-card {
